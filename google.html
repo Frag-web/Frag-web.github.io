@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google TV Streamer – Tomino Galerie</title>
+<style>
+  body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f0f0f;
+    color:#e6eef8;
+    padding:20px;
+  }
+  a.back{
+    color:#6ee7b7;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:16px;
+    display:inline-block;
+    margin-bottom:20px;
+  }
+  h1{
+    margin-top:0;
+    font-size:28px;
+  }
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+  }
+  .card{
+    background:#1a1a1a;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.6);
+    transition:transform 0.2s, box-shadow 0.2s;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+  }
+  .card img{
+    width:100%;
+    object-fit:contain;
+    transition:transform 0.2s;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.8);
+  }
+  .card-title{
+    padding:10px;
+    font-size:16px;
+    font-weight:bold;
+    border-top:1px solid #222;
+  }
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← Zpět do katalogu</a>
+<h1>Google TV Streamer 4K</h1>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+const gallery = document.getElementById("gallery");
+for(let i=1;i<=4;i++){
+  const card=document.createElement("div");
+  card.className="card";
+  const img=document.createElement("img");
+  img.src=`google${i}.png`;
+  img.alt=`Google TV Streamer ${i}`;
+  const title=document.createElement("div");
+  title.className="card-title";
+  title.textContent=`Obrázek ${i}`;
+  card.appendChild(img);
+  card.appendChild(title);
+  gallery.appendChild(card);
+}
+</script>
+
+</body>
+</html>
